@@ -1,13 +1,13 @@
-=== WP All Export — Product Export for WooCommerce ===
+=== WP All Export – Product Export Add-On for WooCommerce ===
 Contributors: soflyy, wpallimport
 Tags: product export, export products, woocommerce product export, export woocommerce products, CSV export
 Requires at least: 5.0
-Tested up to: 6.8
+Tested up to: 7.1
 License: GPLv2 or later
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 
-Export WooCommerce products to CSV, Excel, XML, or the Google Merchant Center. Run your product export on demand or on a schedule.
+Drag & drop to export products to CSV, Excel, or XML files of any format. Supports variations, images, attributes, brands, and more with powerful filters and scheduling options.
 
 == Description ==
 
@@ -306,6 +306,9 @@ The free version of WooCommerce Product Export is supported through the WordPres
 14. WooCommerce Export Products Confirm and Run
 
 == Changelog ==
+
+= 1.0.6 =
+* bug fix: only try to load the add-on's own classes, instead of every class requested on any page
 
 = 1.0.5 =
 * improvement: code review and updates

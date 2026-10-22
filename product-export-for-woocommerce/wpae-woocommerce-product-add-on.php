@@ -3,7 +3,7 @@
 Plugin Name: WP All Export - WooCommerce Product Export Add-On
 Plugin URI: https://www.wpallimport.com/
 Description: Drag & drop to export WooCommerce products to any CSV or XML. A paid upgrade is available for premium support, exporting advanced WooCommerce product data, and more.
-Version: 1.0.5
+Version: 1.0.6
 Author: Soflyy
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -32,7 +32,7 @@ define('PMWPE_ROOT_URL', rtrim(plugin_dir_url(__FILE__), '/'));
  */
 define('PMWPE_PREFIX', 'pmwpe_');
 
-define('PMWPE_VERSION', '1.0.5');
+define('PMWPE_VERSION', '1.0.6');
 
 
 define('PMWPE_EDITION', 'free');
