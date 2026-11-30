@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function pmwpe_wp_all_export_show_additional_subsection($show, $sub_slug, $sub_section)
 {
+    if (class_exists('Pmwe\\Pro\\Products\\Attributes')) return $show;
+
 
     if($sub_slug == 'attributes') {
         return false;

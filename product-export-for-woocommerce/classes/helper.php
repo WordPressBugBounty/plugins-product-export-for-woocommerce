@@ -140,6 +140,6 @@ class PMWPE_Helper {
 			.'$#'
 			.$modifiers;
 		
-		return (boolean)preg_match($pattern, $string);
+		return (bool)preg_match($pattern, $string);
 	}
 }

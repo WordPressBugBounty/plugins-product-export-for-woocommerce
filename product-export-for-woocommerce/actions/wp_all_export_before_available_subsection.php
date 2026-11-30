@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function pmwpe_wp_all_export_before_available_subsection($sub_slug, $sub_section)
 {
+    if (class_exists('Pmwe\\Pro\\Products\\Attributes')) return ;
+
     if ($sub_slug === 'attributes' && PMXE_EDITION === 'free') {
         echo '<ul>' .
             '<li class="available_sub_section">' .

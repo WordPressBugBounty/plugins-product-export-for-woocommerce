@@ -28,20 +28,7 @@ function pmwpe_admin_notices() {
 
 	}
 
-    // If the pro wooco add-on is active
-    if ( class_exists('PMWE_Plugin') ) {
-        ?>
-        <div class="error"><p>
-                <?php echo esc_html__('The WooCommerce Export Add-On Pro is already activated. The WooCommerce Product Export Add-On can not be used at the same time and has been deactivated', 'wpae-wooco-product-export-addon'); ?>
-            </p></div>
-        <?php
-
-        deactivate_plugins( PMWPE_ROOT_DIR . '/wpae-woocommerce-product-add-on.php');
-        return;
-
-    }
-
-	// If an unsupported WPAE version is active
+    // If an unsupported WPAE version is active
 	if( class_exists('PMXE_Plugin')){
 		if( (PMXE_EDITION == "free" && version_compare(PMXE_VERSION, '1.3.1', '<=')) || (PMXE_EDITION == "paid" && version_compare(PMXE_VERSION, '1.7.1', '<=')) ){
 

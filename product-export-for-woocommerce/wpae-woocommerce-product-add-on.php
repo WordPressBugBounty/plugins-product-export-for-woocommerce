@@ -3,7 +3,7 @@
 Plugin Name: WP All Export - WooCommerce Product Export Add-On
 Plugin URI: https://www.wpallimport.com/
 Description: Drag & drop to export WooCommerce products to any CSV or XML. A paid upgrade is available for premium support, exporting advanced WooCommerce product data, and more.
-Version: 1.0.6
+Version: 1.1.0
 Author: Soflyy
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -13,6 +13,8 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+if (defined('PMWPE_ROOT_DIR')) return;
 
 /**
  * Plugin root dir with forward slashes as directory separator regardless of actuall DIRECTORY_SEPARATOR value
@@ -32,10 +34,10 @@ define('PMWPE_ROOT_URL', rtrim(plugin_dir_url(__FILE__), '/'));
  */
 define('PMWPE_PREFIX', 'pmwpe_');
 
-define('PMWPE_VERSION', '1.0.6');
+define('PMWPE_VERSION', '1.1.0');
 
 
-define('PMWPE_EDITION', 'free');
+
 
 /**
  * Main plugin file, Introduces MVC pattern
@@ -149,6 +151,8 @@ final class PMWPE_Plugin
 
         $autoloader->init();
 
+        \Pmwpe\App\Service\LegacyAttributeLayout::recordCutover();
+
         // register admin page pre-dispatcher
         add_action('admin_init', array($this, 'adminInit'));
         add_action('init', array($this, 'init'));
@@ -200,12 +204,28 @@ final class PMWPE_Plugin
     {
         // Uncaught exception doesn't prevent plugin from being activated, therefore replace it with fatal error so it does.
         set_exception_handler(function ($e) {
-            trigger_error(esc_html($e->getMessage()), E_USER_ERROR);
+            throw $e;
         });
     }
 }
 
-PMWPE_Plugin::getInstance();
+// Free plugins load before the legacy all-in-one. Wait until it has loaded.
+if (!function_exists('pmwpe_boot')) {
+    function pmwpe_boot() {
+        if (defined('PMWPE_BOOTED') || defined('PMWE_VERSION') || (defined('PMWE_EDITION') && 'paid' === PMWE_EDITION) || class_exists('PMWE_Plugin', false)) {
+            return;
+        }
+        define('PMWPE_EDITION', 'free');
+        PMWPE_Plugin::getInstance();
+        define('PMWPE_BOOTED', true);
+    }
+}
+
+if (did_action('plugins_loaded')) {
+    pmwpe_boot();
+} else {
+    add_action('plugins_loaded', 'pmwpe_boot', 9);
+}
 
 // retrieve our license key from the DB
 $wpae_woocommerce_addon_options = get_option('PMXI_Plugin_Options');

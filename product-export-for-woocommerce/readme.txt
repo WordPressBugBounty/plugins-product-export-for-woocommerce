@@ -5,7 +5,7 @@ Requires at least: 5.0
 Tested up to: 7.1
 License: GPLv2 or later
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.1.0
 
 Drag & drop to export products to CSV, Excel, or XML files of any format. Supports variations, images, attributes, brands, and more with powerful filters and scheduling options.
 
@@ -259,7 +259,7 @@ You can export as many products as you wish. The only limit is the file size all
 
 = Can I export products in different languages? =
 
-Yes. By installing the [WordPress Multilingual Plugin (WPML)](https://wordpress.org/plugins/woocommerce-multilingual/), you can export WooCommerce product text in more than 40 languages.
+Yes. By installing [WPML](https://wpml.org/) and [WPML Multilingual & Multicurrency for WooCommerce](https://wordpress.org/plugins/woocommerce-multilingual/), you can export WooCommerce product text in every language your store uses.
 
 = How do I migrate products to a different website? =
 
@@ -306,6 +306,12 @@ The free version of WooCommerce Product Export is supported through the WordPres
 14. WooCommerce Export Products Confirm and Run
 
 == Changelog ==
+
+= 1.1.0 =
+* bug fix: product export columns no longer go missing when both free add-ons are active
+* improvement: compatibility with the latest WooCommerce Export Add-On Pro
+* improvement: keep this add-on active alongside older WooCommerce Export Add-On Pro versions
+* bug fix: resolve various PHP notices
 
 = 1.0.6 =
 * bug fix: only try to load the add-on's own classes, instead of every class requested on any page
